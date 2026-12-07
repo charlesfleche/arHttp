@@ -10,7 +10,7 @@
                     }
                 }
             },
-            "LibraryPath": "../arHttp.so",
+            "LibraryPath": "../@PLUG_INFO_LIBRARY_NAME@",
             "Name": "ArHttp",
             "ResourcePath": "resources",
             "Root": "..",

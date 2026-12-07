@@ -125,8 +125,8 @@ sequenceDiagram
 ### Requirements
 
 * [cmake]() >= 3.14
-* `arHttp` has been built on Linux only, but *should* work on other platforms
-* `arHttp` has been built against USD 23.08 but *should* work on any USD version with `Ar v2.0` (USD >= 21.02)
+* `arHttp` has been built on Linux and on Windows (Visual Studio 2022), but *should* work on other platforms
+* `arHttp` has been built against USD 23.08 and USD 26.11 but *should* work on any USD version with `Ar v2.0` (USD >= 21.02)
 
 ### Building `arHttp`
 
@@ -142,7 +142,14 @@ cmake -DCMAKE_INSTALL_PREFIX=~/opt/arHttp -DPXR_CONFIG_CMAKE=~/opt/OpenUSD-v23.0
 cmake --build . --target install
 ```
 
-The folder `~/opt/arHttp` should now contain the plugin shared library `arHttp.so` and the associated plugin configuration file `plugInfo.json`:
+On Windows, the Visual Studio generator is multi-config. Give the configuration to the build command:
+
+```sh
+cmake -DCMAKE_INSTALL_PREFIX=F:/opt/arHttp -DPXR_CONFIG_CMAKE=F:/OpenUSD-v26.11.1/pxrConfig.cmake ../arHttp
+cmake --build . --config Release --target install
+```
+
+The folder `~/opt/arHttp` should now contain the plugin shared library `arHttp.so` (`arHttp.dll` on Windows) and the associated plugin configuration file `plugInfo.json`:
 
 ```sh
 tree ~/opt/arHttp
